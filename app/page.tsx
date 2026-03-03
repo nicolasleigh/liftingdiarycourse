@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SignedIn, SignedOut } from "@clerk/nextjs";
 
 export default function Home() {
   return (
@@ -33,6 +34,18 @@ export default function Home() {
             </a>{" "}
             center.
           </p>
+        </div>
+        <div className="my-8 p-6 bg-zinc-50 dark:bg-zinc-900 rounded-xl">
+          <SignedOut>
+            <p className="text-zinc-600 dark:text-zinc-400">
+              👆 Sign in or sign up using the buttons in the header to access authenticated features.
+            </p>
+          </SignedOut>
+          <SignedIn>
+            <p className="text-green-600 dark:text-green-400">
+              ✅ You are signed in! Use the user button in the header to manage your account.
+            </p>
+          </SignedIn>
         </div>
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
           <a
